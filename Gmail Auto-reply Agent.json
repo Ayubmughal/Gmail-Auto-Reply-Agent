@@ -1,0 +1,85 @@
+{
+  "name": "Gmail Auto-reply Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e725e8d1-72bf-4ab7-9fc8-1b00e50c2d53",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2sBavVez6GdPlcT5",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $json.id }}",
+        "message": "\"Thank you for contacting us. We will get back to you soon regards AYUB",
+        "options": {
+          "appendAttribution": true,
+          "senderName": "Ayub"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        -64
+      ],
+      "id": "cba51105-4962-4db5-8733-2e85eee2261c",
+      "name": "Reply to a message",
+      "webhookId": "9804429b-e20b-4986-9b37-c954e74216bb",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2sBavVez6GdPlcT5",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0385996e-b01f-49ce-a01b-15816347d1f8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "807d23dcd74e1d84dc7e30158d26a4dd1bf24beeef749a0681afb5886235aff7"
+  },
+  "nodeGroups": [],
+  "id": "IpCPe97BVGFkTWpt",
+  "tags": []
+}
